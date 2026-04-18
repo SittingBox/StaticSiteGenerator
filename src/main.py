@@ -1,12 +1,16 @@
 import shutil
 import os
+import sys
 from copystatic import copystatic
 from generate_page import generate_pages_recursive
 
 def main(): 
-    if os.path.exists("./public"):
-        shutil.rmtree("./public")
-    copystatic("./static", "./public")
-    generate_pages_recursive("./content", "./public")
+    basepath = "/"
+    if len(sys.argv) > 1:
+        basepath = sys.argv[1]
+    if os.path.exists("./docs"):
+        shutil.rmtree("./docs")
+    copystatic("./static", "./docs")
+    generate_pages_recursive("./content", "./docs", basepath)
 
 main()
